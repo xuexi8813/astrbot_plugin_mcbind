@@ -27,7 +27,7 @@ class ServeList:
         try:
             return read_json(self.data_list)
         except Exception as exc:
-            logger.error(f"Failed to read ServeList.json: {exc}")
+            logger.error("读取服务器绑定文件 ServeList.json 失败：%s", exc)
             return []
 
     def _save(self, data: list) -> None:
